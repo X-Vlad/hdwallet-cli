@@ -1,0 +1,37 @@
+# Binaries
+hdwallet-cli
+hdwallet-cli.exe
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test files
+*.test
+
+# Output
+*.out
+
+# Exported wallets (sensitive!)
+*.json
+*.csv
+!go.mod
+!go.sum
+
+# Vendor
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/

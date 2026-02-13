@@ -12,7 +12,7 @@ A command-line tool for generating hierarchical deterministic (HD) wallets acros
 
 - 🔐 Generate new BIP39 mnemonics (12/15/18/21/24 words)
 - 🔑 Support for BIP39 passphrase
-- ⛓️ Multi-chain support (BTC, ETH, SOL, TON, TRX, LTC, DOGE, BCH)
+- ⛓️ Multi-chain support (BTC, ETH, SOL, TON, TRX, LTC, DOGE, BCH, XRP, DASH, ZEC, XLM, DOT, KSM, SUI, XMR)
 - 📁 Export to JSON and CSV
 - 🎨 Colored terminal output
 - 🔢 Generate multiple addresses at once
@@ -146,14 +146,22 @@ Index: 0
 
 | Network | Key | Address Format | Standards |
 |---------|-----|----------------|-----------|
-| Bitcoin | `btc` | bc1... (SegWit), 1... (Legacy) | BIP44/84 |
+| Bitcoin | `btc` | bc1... (SegWit), bc1p... (Taproot), 3... (SegWit Compat), 1... (Legacy) | BIP44/49/84/86 |
 | Ethereum | `eth` | 0x... (all EVM chains) | BIP44 |
 | Solana | `sol` | Base58 (Phantom & Trust) | SLIP-0010 |
 | Tron | `trx` | T... | BIP44 |
 | TON | `ton` | EQ.../UQ... | BIP39+SLIP |
-| Litecoin | `ltc` | ltc1... (SegWit), L... (Legacy) | BIP44/84 |
+| Litecoin | `ltc` | ltc1... (SegWit), M... (SegWit Compat), L... (Legacy) | BIP44/49/84 |
 | Dogecoin | `doge` | D... | BIP44 |
 | Bitcoin Cash | `bch` | bitcoincash:q... | BIP44 |
+| Ripple | `xrp` | r... | BIP44 |
+| Dash | `dash` | X... | BIP44 |
+| Zcash | `zec` | t1... | BIP44 |
+| Stellar | `xlm` | G... | SLIP-0010 |
+| Polkadot | `dot` | 1... | BIP44 |
+| Kusama | `ksm` | C.../D.../E... | BIP44 |
+| SUI | `sui` | 0x... | SLIP-0010 |
+| Monero | `xmr` | 4... | BIP44 |
 
 ## JSON Output Format
 

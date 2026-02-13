@@ -12,7 +12,7 @@ import (
 	"github.com/X-Vlad/go-hdwallet/networks"
 )
 
-const version = "1.0.0"
+const version = "1.1.0"
 
 // Colors for terminal output
 const (
@@ -62,7 +62,7 @@ func main() {
 	noColorFlag := flag.Bool("no-color", false, "Disable colored output")
 	
 	// Network selection
-	networkFlag := flag.String("network", "all", "Networks to generate (all, btc, eth, sol, ton, trx, ltc, doge, bch)")
+	networkFlag := flag.String("network", "all", "Networks to generate (all, btc, eth, sol, ton, trx, ltc, doge, bch, xrp, dash, zec, xlm, dot, ksm, sui, xmr)")
 	
 	// Other
 	versionFlag := flag.Bool("version", false, "Show version")
@@ -246,6 +246,8 @@ type generatorInfo struct {
 func getGenerators(network string) []generatorInfo {
 	all := []generatorInfo{
 		{"Bitcoin (Native SegWit)", "btc", "🔶", networks.Bitcoin()},
+		{"Bitcoin (Taproot)", "btc_taproot", "🔶", networks.BitcoinTaproot()},
+		{"Bitcoin (SegWit Compat)", "btc_compat", "🔶", networks.BitcoinSegWitCompat()},
 		{"Bitcoin (Legacy)", "btc_legacy", "🔶", networks.BitcoinLegacy()},
 		{"Ethereum", "eth", "⚡", networks.Ethereum()},
 		{"Solana (Phantom)", "sol", "☀️", networks.Solana()},
@@ -253,9 +255,18 @@ func getGenerators(network string) []generatorInfo {
 		{"Tron", "trx", "🔺", networks.Tron()},
 		{"TON (Trust Wallet)", "ton", "💎", networks.TONTrustWallet()},
 		{"Litecoin (SegWit)", "ltc", "🔷", networks.Litecoin()},
+		{"Litecoin (SegWit Compat)", "ltc_compat", "🔷", networks.LitecoinSegWitCompat()},
 		{"Litecoin (Legacy)", "ltc_legacy", "🔷", networks.LitecoinLegacy()},
 		{"Dogecoin", "doge", "🐕", networks.Dogecoin()},
 		{"Bitcoin Cash", "bch", "💰", networks.BitcoinCash()},
+		{"Ripple", "xrp", "💧", networks.Ripple()},
+		{"Dash", "dash", "🔵", networks.Dash()},
+		{"Zcash", "zec", "🛡️", networks.Zcash()},
+		{"Stellar", "xlm", "🌟", networks.Stellar()},
+		{"Polkadot", "dot", "⭕", networks.Polkadot()},
+		{"Kusama", "ksm", "🐦", networks.Kusama()},
+		{"SUI", "sui", "🌊", networks.SUI()},
+		{"Monero", "xmr", "⬛", networks.Monero()},
 	}
 
 	if network == "all" {
@@ -390,7 +401,8 @@ ADDRESS OPTIONS:
     -index N            Starting address index [default: 0]
     -count N            Number of addresses per network [default: 1]
     -network NETS       Networks to generate [default: all]
-                        Options: all, btc, eth, sol, trx, ton, ltc, doge, bch
+                        Options: all, btc, eth, sol, trx, ton, ltc, doge, bch,
+                                 xrp, dash, zec, xlm, dot, ksm, sui, xmr
                         Multiple: -network "btc,eth,sol"
 
 OUTPUT OPTIONS:
@@ -427,14 +439,22 @@ EXAMPLES:
     hdwallet-cli -new -json
 
 SUPPORTED NETWORKS:
-    btc      Bitcoin (Native SegWit bc1... and Legacy 1...)
+    btc      Bitcoin (Native SegWit bc1..., Taproot bc1p..., SegWit Compat 3..., Legacy 1...)
     eth      Ethereum (0x... - works on all EVM chains)
     sol      Solana (Phantom and Trust Wallet paths)
     trx      Tron (T...)
     ton      TON (Trust Wallet compatible)
-    ltc      Litecoin (SegWit ltc1... and Legacy L...)
+    ltc      Litecoin (SegWit ltc1..., SegWit Compat M..., Legacy L...)
     doge     Dogecoin (D...)
     bch      Bitcoin Cash (CashAddr)
+    xrp      Ripple (r...)
+    dash     Dash (X...)
+    zec      Zcash (t1...)
+    xlm      Stellar (G...)
+    dot      Polkadot (1...)
+    ksm      Kusama (C.../D.../E...)
+    sui      SUI (0x...)
+    xmr      Monero (4...)
 
 `, version)
 }
